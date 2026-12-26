@@ -21,8 +21,8 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Chay chuong trinh thu thap
-        run: python main.py
+      
+
 
       - name: Luu du lieu moi len GitHub
         run: |
