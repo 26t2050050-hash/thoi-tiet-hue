@@ -21,13 +21,19 @@ jobs:
         with:
           python-version: '3.12'
 
-      
+      - name: Cai dat thu vien Excel
+        run: pip install openpyxl
 
+      - name: Chay chuong trinh thu thap
+        run: python main.py
+
+      - name: Xuat file Excel
+        run: python export_excel.py
 
       - name: Luu du lieu moi len GitHub
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/thoi_tiet_hue.csv
+          git add data/thoi_tiet_hue.csv data/thoi_tiet_hue.xlsx
           git diff --cached --quiet || git commit -m "Cap nhat du lieu thoi tiet Hue"
           git push
